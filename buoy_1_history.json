@@ -3,11 +3,11 @@
     "dominance": {
       "shares_pct": {
         "USDT": 0.0,
-        "USDC": 89.21
+        "USDC": 89.2
       },
-      "grand_total_usd": 4795060402.04
+      "grand_total_usd": 4791505367.2
     },
-    "last_run_utc": "2026-11-28T06:50:44.453330+00:00",
+    "last_run_utc": "2026-11-29T06:50:44.729353+00:00",
     "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "runs": [
       {
@@ -1209,18 +1209,28 @@
         "scenario_raw": "NEUTRAL",
         "candidate": "NEUTRAL",
         "confirmed": "NEUTRAL"
+      },
+      {
+        "run_utc": "2026-11-29T06:50:44.729353+00:00",
+        "stable_pct": -0.78,
+        "tvl_pct": -1.01,
+        "native_px_pct": -2.18,
+        "tvl_pct_price_adj": 1.2,
+        "scenario_raw": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL"
       }
     ]
   },
   "Solana": {
     "dominance": {
       "shares_pct": {
-        "USDT": 17.29,
-        "USDC": 50.4
+        "USDT": 17.02,
+        "USDC": 51.09
       },
-      "grand_total_usd": 13259962829.85
+      "grand_total_usd": 13121857525.72
     },
-    "last_run_utc": "2026-11-28T06:50:44.453330+00:00",
+    "last_run_utc": "2026-11-29T06:50:44.729353+00:00",
     "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "runs": [
       {
@@ -2419,6 +2429,16 @@
         "tvl_pct": 1.16,
         "native_px_pct": 4.11,
         "tvl_pct_price_adj": -2.83,
+        "scenario_raw": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL"
+      },
+      {
+        "run_utc": "2026-11-29T06:50:44.729353+00:00",
+        "stable_pct": -1.19,
+        "tvl_pct": -1.1,
+        "native_px_pct": 0.36,
+        "tvl_pct_price_adj": -1.45,
         "scenario_raw": "NEUTRAL",
         "candidate": "NEUTRAL",
         "confirmed": "NEUTRAL"
