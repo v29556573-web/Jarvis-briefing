@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-11-29T07:16:07.438091+00:00",
-  "skew_latest": 9.299999999999997,
-  "skew_trailing_mean_14d": 7.042,
-  "skew_trailing_std_14d": 1.7508,
-  "skew_zscore": 1.2896,
+  "timestamp_utc": "2026-11-30T07:16:12.731871+00:00",
+  "skew_latest": 7.689999999999998,
+  "skew_trailing_mean_14d": 7.395,
+  "skew_trailing_std_14d": 1.6643,
+  "skew_zscore": 0.1772,
   "std_divisor": "n-1",
   "thresholds": {
     "critical": 2.231351,
@@ -16,17 +16,17 @@
     "source": "skew_block_output.json",
     "block_verdict": "NORMAL",
     "block_escalate": false,
-    "block_generated_at_utc": "2026-11-29T07:16:07Z",
+    "block_generated_at_utc": "2026-11-30T07:16:12Z",
     "block_age_hours": 0.0,
     "block_stale": false,
     "reason": "вердикт NORMAL — кросс-чек не требуется"
   },
   "baseline": {
     "window": 14,
-    "start": "2026-11-13",
-    "end": "2026-11-28",
+    "start": "2026-11-14",
+    "end": "2026-11-29",
     "includes_current": false,
-    "latest_date": "2026-11-29"
+    "latest_date": "2026-11-30"
   },
   "note": "Кросс-чек не запускался. Вердикт skew_block: NORMAL (escalate=False). Причина: вердикт NORMAL — кросс-чек не требуется. Ручной прогон: force_check=True."
 }
