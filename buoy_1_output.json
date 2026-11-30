@@ -1,36 +1,36 @@
 {
-  "timestamp_utc": "2026-11-29T06:50:44.729353+00:00",
+  "timestamp_utc": "2026-11-30T06:50:40.063241+00:00",
   "lookback_days": 7,
   "chains": {
     "Base": {
       "stablecoin_mcap": {
-        "old_usd": 4831629727.0,
-        "new_usd": 4794141999.97,
-        "pct_change": -0.78
+        "old_usd": 4859421712.0,
+        "new_usd": 4781074041.7,
+        "pct_change": -1.61
       },
       "tvl": {
-        "old_usd": 4660366492,
-        "new_usd": 4613137354,
-        "pct_change": -1.01
+        "old_usd": 5133648444,
+        "new_usd": 5024426483,
+        "pct_change": -2.13
       },
       "dominance": {
         "shares_pct": {
           "USDT": 0.0,
-          "USDC": 89.2
+          "USDC": 89.17
         },
-        "grand_total_usd": 4791505367.2
+        "grand_total_usd": 4780436367.23
       },
       "dominance_shift_vs_prev_run_pp": {
         "USDT": 0.0,
-        "USDC": -0.01
+        "USDC": -0.03
       },
       "native_token_price": {
         "coin": "coingecko:ethereum",
-        "old_usd": 1682.8520025853304,
-        "new_usd": 1646.134253796741,
-        "pct_change": -2.18
+        "old_usd": 1721.6166685470128,
+        "new_usd": 1654.8389922644114,
+        "pct_change": -3.88
       },
-      "tvl_pct_price_adj": 1.2,
+      "tvl_pct_price_adj": 1.82,
       "scenario": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_candidate": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_raw": "NEUTRAL — нет чёткого сигнала по текущим порогам",
@@ -38,33 +38,33 @@
     },
     "Solana": {
       "stablecoin_mcap": {
-        "old_usd": 13282311838.0,
-        "new_usd": 13124235053.68,
-        "pct_change": -1.19
+        "old_usd": 13325309503.0,
+        "new_usd": 12801568117.73,
+        "pct_change": -3.93
       },
       "tvl": {
-        "old_usd": 4595209180,
-        "new_usd": 4544672569,
-        "pct_change": -1.1
+        "old_usd": 4617460710,
+        "new_usd": 4607359352,
+        "pct_change": -0.22
       },
       "dominance": {
         "shares_pct": {
-          "USDT": 17.02,
-          "USDC": 51.09
+          "USDT": 17.5,
+          "USDC": 49.91
         },
-        "grand_total_usd": 13121857525.72
+        "grand_total_usd": 12755326671.74
       },
       "dominance_shift_vs_prev_run_pp": {
-        "USDT": -0.27,
-        "USDC": 0.69
+        "USDT": 0.48,
+        "USDC": -1.18
       },
       "native_token_price": {
         "coin": "coingecko:solana",
-        "old_usd": 70.20337421112539,
-        "new_usd": 70.45836821316516,
-        "pct_change": 0.36
+        "old_usd": 70.60673387206066,
+        "new_usd": 71.32402768537537,
+        "pct_change": 1.02
       },
-      "tvl_pct_price_adj": -1.45,
+      "tvl_pct_price_adj": -1.23,
       "scenario": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_candidate": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_raw": "NEUTRAL — нет чёткого сигнала по текущим порогам",
