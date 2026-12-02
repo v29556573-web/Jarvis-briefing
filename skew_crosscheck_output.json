@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-01T07:16:13.853760+00:00",
-  "skew_latest": 8.310000000000002,
-  "skew_trailing_mean_14d": 7.544,
-  "skew_trailing_std_14d": 1.5827,
-  "skew_zscore": 0.4838,
+  "timestamp_utc": "2026-12-02T07:16:17.340785+00:00",
+  "skew_latest": 5.850000000000001,
+  "skew_trailing_mean_14d": 7.56,
+  "skew_trailing_std_14d": 1.5896,
+  "skew_zscore": -1.0758,
   "std_divisor": "n-1",
   "thresholds": {
     "critical": 2.231351,
@@ -11,22 +11,63 @@
   },
   "formula_version": "v2-corrected-2026-09-13",
   "rule_version": "crosscheck-v1.4-2026-11-01",
-  "critical_breach": false,
+  "critical_breach": true,
   "gate": {
     "source": "skew_block_output.json",
-    "block_verdict": "NORMAL",
-    "block_escalate": false,
-    "block_generated_at_utc": "2026-12-01T07:16:13Z",
+    "block_verdict": "DIVERGENT",
+    "block_escalate": true,
+    "block_generated_at_utc": "2026-12-02T07:16:17Z",
     "block_age_hours": 0.0,
     "block_stale": false,
-    "reason": "вердикт NORMAL — кросс-чек не требуется"
+    "reason": "escalate=True, вердикт DIVERGENT"
   },
   "baseline": {
     "window": 14,
-    "start": "2026-11-15",
-    "end": "2026-11-30",
+    "start": "2026-11-16",
+    "end": "2026-12-01",
     "includes_current": false,
-    "latest_date": "2026-12-01"
+    "latest_date": "2026-12-02"
   },
-  "note": "Кросс-чек не запускался. Вердикт skew_block: NORMAL (escalate=False). Причина: вердикт NORMAL — кросс-чек не требуется. Ручной прогон: force_check=True."
+  "crosscheck": {
+    "funding_rate_pct_8h": 0.002,
+    "funding_settled_pct": [
+      0.002,
+      0.0092,
+      0.0095
+    ],
+    "funding_d_pct": [
+      -0.008,
+      -0.0008,
+      -0.0005
+    ],
+    "ls_ratio_latest": "ОТКЛЮЧЕНО",
+    "ls_ratio_stable": "ОТКЛЮЧЕНО",
+    "basis_pct": -0.0512,
+    "sources": {
+      "funding": "MEXC contract API — 3 последних расчётов (settled), резерв C2",
+      "ls_ratio": "ОТКЛЮЧЕНО (акт 01.11.2026)",
+      "basis": "MEXC contract API — fairPrice vs indexPrice, резерв C2"
+    },
+    "voting_legs": "0 из 1 (L/S отключена; базис не голосует)",
+    "signals": [
+      {
+        "metric": "funding",
+        "verdict": "НЕ ЗАЧТЕНО",
+        "detail": "персистентность не выполнена (§10.2): 0.0020% (d -0.0080), 0.0092% (d -0.0008), 0.0095% (d -0.0005)"
+      },
+      {
+        "metric": "ls_ratio",
+        "verdict": "ОТКЛЮЧЕНО",
+        "detail": "нога отключена до калибровки [акт Viktor 01.11.2026]"
+      },
+      {
+        "metric": "basis",
+        "verdict": "НЕ ЗАЧТЕНО",
+        "detail": "-0.051% — описание; порог 0.5% вычеркнут (§10.5, §12 №35) — [UNRECONCILED], нога не голосует"
+      }
+    ],
+    "overall_verdict": "НЕДОСТАТОЧНО НОГ — голосует 0 из 1; отсутствие тревоги, НЕ подтверждение (в R3′ и PR-18 не читается как подтверждение)",
+    "thresholds_uncalibrated": "funding: d = f − 0.01%, |d| < 0.005%, 3 расчёта; d<0 не голосует ВРЕМЕННО (§10.2, акт 01.11; калибровка не завершена); basis — описание, не голосует ([UNRECONCILED], §10.5/§12 №35); L/S отключена (акт 01.11).",
+    "not_automated": "CME vs aggregate exchange OI divergence — Coinglass per-exchange breakdown is JS-rendered, requires manual check at coinglass.com/ru/open-interest/BTC"
+  }
 }

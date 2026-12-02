@@ -1538,5 +1538,22 @@
       2.231351,
       1.608964
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "snapshot_utc": "2026-12-02T07:16:17Z",
+    "skew_pct": 5.85,
+    "z_detrended": -2.319898928293566,
+    "z_classical": -1.0757646942322014,
+    "verdict": "DIVERGENT",
+    "agreement": "DISAGREE",
+    "escalate": true,
+    "note": "R3′ п.2: разрыв в две полосы (N,C) — одна нога в полосе C, другая в N; авто-вердикта нет, ручное решение Viktor (§10.3 двойное чтение).",
+    "rule": "R3prime-2026-08-28",
+    "formula_version": "v2-corrected-2026-09-12",
+    "thresholds": [
+      2.231351,
+      1.608964
+    ]
   }
 ]
