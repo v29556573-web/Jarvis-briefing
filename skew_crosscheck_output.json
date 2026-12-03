@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-02T07:16:17.340785+00:00",
-  "skew_latest": 5.850000000000001,
-  "skew_trailing_mean_14d": 7.56,
-  "skew_trailing_std_14d": 1.5896,
-  "skew_zscore": -1.0758,
+  "timestamp_utc": "2026-12-03T07:16:13.669796+00:00",
+  "skew_latest": 12.299999999999997,
+  "skew_trailing_mean_14d": 7.6,
+  "skew_trailing_std_14d": 1.5341,
+  "skew_zscore": 3.0636,
   "std_divisor": "n-1",
   "thresholds": {
     "critical": 2.231351,
@@ -14,35 +14,35 @@
   "critical_breach": true,
   "gate": {
     "source": "skew_block_output.json",
-    "block_verdict": "DIVERGENT",
-    "block_escalate": true,
-    "block_generated_at_utc": "2026-12-02T07:16:17Z",
+    "block_verdict": "SIGNAL_PUT_PREMIUM",
+    "block_escalate": false,
+    "block_generated_at_utc": "2026-12-03T07:16:13Z",
     "block_age_hours": 0.0,
     "block_stale": false,
-    "reason": "escalate=True, вердикт DIVERGENT"
+    "reason": "вердикт SIGNAL_PUT_PREMIUM"
   },
   "baseline": {
     "window": 14,
-    "start": "2026-11-16",
-    "end": "2026-12-01",
+    "start": "2026-11-17",
+    "end": "2026-12-02",
     "includes_current": false,
-    "latest_date": "2026-12-02"
+    "latest_date": "2026-12-03"
   },
   "crosscheck": {
-    "funding_rate_pct_8h": 0.002,
+    "funding_rate_pct_8h": 0.0069,
     "funding_settled_pct": [
-      0.002,
-      0.0092,
-      0.0095
+      0.0069,
+      0.007600000000000001,
+      0.0022
     ],
     "funding_d_pct": [
-      -0.008,
-      -0.0008,
-      -0.0005
+      -0.0031,
+      -0.0024,
+      -0.0078
     ],
     "ls_ratio_latest": "ОТКЛЮЧЕНО",
     "ls_ratio_stable": "ОТКЛЮЧЕНО",
-    "basis_pct": -0.0512,
+    "basis_pct": -0.0314,
     "sources": {
       "funding": "MEXC contract API — 3 последних расчётов (settled), резерв C2",
       "ls_ratio": "ОТКЛЮЧЕНО (акт 01.11.2026)",
@@ -53,7 +53,7 @@
       {
         "metric": "funding",
         "verdict": "НЕ ЗАЧТЕНО",
-        "detail": "персистентность не выполнена (§10.2): 0.0020% (d -0.0080), 0.0092% (d -0.0008), 0.0095% (d -0.0005)"
+        "detail": "персистентность не выполнена (§10.2): 0.0069% (d -0.0031), 0.0076% (d -0.0024), 0.0022% (d -0.0078)"
       },
       {
         "metric": "ls_ratio",
@@ -63,7 +63,7 @@
       {
         "metric": "basis",
         "verdict": "НЕ ЗАЧТЕНО",
-        "detail": "-0.051% — описание; порог 0.5% вычеркнут (§10.5, §12 №35) — [UNRECONCILED], нога не голосует"
+        "detail": "-0.031% — описание; порог 0.5% вычеркнут (§10.5, §12 №35) — [UNRECONCILED], нога не голосует"
       }
     ],
     "overall_verdict": "НЕДОСТАТОЧНО НОГ — голосует 0 из 1; отсутствие тревоги, НЕ подтверждение (в R3′ и PR-18 не читается как подтверждение)",
