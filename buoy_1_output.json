@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-06T18:40:49.478775+00:00",
+  "timestamp_utc": "2026-12-06T18:45:49.338171+00:00",
   "lookback_days": 7,
   "chains": {
     "Base": {
@@ -22,7 +22,7 @@
       },
       "dominance_shift_vs_prev_run_pp": {
         "USDT": 0.0,
-        "USDC": -0.32
+        "USDC": 0.0
       },
       "native_token_price": {
         "coin": "coingecko:ethereum",
@@ -32,9 +32,17 @@
       },
       "tvl_pct_price_adj": -1.59,
       "scenario": "NEUTRAL — нет чёткого сигнала по текущим порогам",
+      "scenario_status": "ПОДТВЕРЖДЁН",
       "scenario_candidate": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_raw": "NEUTRAL — нет чёткого сигнала по текущим порогам",
-      "scenario_basis": "по TVL с поправкой на цену; гистерезис 2 запуска"
+      "scenario_adj": "NEUTRAL — нет чёткого сигнала по текущим порогам",
+      "scenario_basis": "правило (г): сырой TVL и TVL с полной поправкой на цену; гистерезис 2 запуска",
+      "undetermined_streak": 0,
+      "rule_version": 3,
+      "migration_v3": {
+        "migrated_to_v3_utc": "2026-12-06T18:45:49.338171+00:00",
+        "confirmed_before_v3": "NEUTRAL — нет чёткого сигнала по текущим порогам"
+      }
     },
     "Solana": {
       "stablecoin_mcap": {
@@ -55,8 +63,8 @@
         "grand_total_usd": 12203374393.93
       },
       "dominance_shift_vs_prev_run_pp": {
-        "USDT": -0.07,
-        "USDC": 0.31
+        "USDT": 0.0,
+        "USDC": 0.0
       },
       "native_token_price": {
         "coin": "coingecko:solana",
@@ -65,10 +73,18 @@
         "pct_change": -19.71
       },
       "tvl_pct_price_adj": 14.24,
-      "scenario": "B — ложный рост TVL за счёт цены нативного токена, капитал не заходит",
-      "scenario_candidate": "B — ложный рост TVL за счёт цены нативного токена, капитал не заходит",
+      "scenario": "NEUTRAL — зависит от доли токена в TVL (без поправки NEUTRAL, с полной поправкой B)",
+      "scenario_status": "ПОДТВЕРЖДЁН",
+      "scenario_candidate": "NEUTRAL — зависит от доли токена в TVL (без поправки NEUTRAL, с полной поправкой B)",
       "scenario_raw": "NEUTRAL — нет чёткого сигнала по текущим порогам",
-      "scenario_basis": "по TVL с поправкой на цену; гистерезис 2 запуска"
+      "scenario_adj": "B — ложный рост TVL за счёт цены нативного токена, капитал не заходит",
+      "scenario_basis": "правило (г): сырой TVL и TVL с полной поправкой на цену; гистерезис 2 запуска",
+      "undetermined_streak": 0,
+      "rule_version": 3,
+      "migration_v3": {
+        "migrated_to_v3_utc": "2026-12-06T18:45:49.338171+00:00",
+        "confirmed_before_v3": "B — ложный рост TVL за счёт цены нативного токена, капитал не заходит"
+      }
     }
   },
   "not_automated": {
