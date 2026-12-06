@@ -46,6 +46,30 @@ HARD RULE: при сбое запроса поле помечается "ДАН�
      (последние 400). Поля dominance / last_run_utc сохранены для совместимости.
   HARD RULE сохранён: цена не получена → поправка НЕ делается, поле
   "ДАННЫЕ НЕ ПОЛУЧЕНЫ", вердикт по исходному TVL с пометкой.
+  [ред. 3: эта ветка заменена состоянием НЕ ОПРЕДЕЛЕНО, см. ниже]
+
+РЕДАКЦИЯ 3 — Mark50-Judge, 06.12.2026 [одобрено Viktor 06.12.2026: «Да, делай»]
+  Повод: подтверждённый B по Solana 06.12 — артефакт поправки ред. 2
+  (TVL −11.43%, SOL −19.71% → «с поправкой» +10.31%; TVL на деле упал).
+  1. Правило (г) «сценарий при обеих крайних бетах». Доля TVL, движущаяся
+     с ценой токена, β ∈ [0; 1]; TVL(β) = (1+t)/(1+β·p) − 1 монотонна по β,
+     поэтому истинное значение лежит между сырым TVL (β = 0) и полной
+     поправкой (β = 1). Пороги — промежутки, значит «выполнено на обоих
+     концах» ⇔ «выполнено при любой β». Кандидат засчитывается, только если
+     сырой и поправленный TVL дают ОДИН и тот же сценарий; иначе NEUTRAL
+     «зависит от доли токена в TVL». Новых параметров нет.
+  2. Состояние НЕ ОПРЕДЕЛЕНО (код UNDETERMINED): не получены стейблкоины,
+     TVL или цена токена → второй конец (г) неизвестен, кандидата нет.
+     Подтверждённый сценарий ПЕРЕНОСИТСЯ без изменений; серия гистерезиса
+     сбрасывается (B, НЕ ОПРЕДЕЛЕНО, B — не подтверждение). Счётчик
+     undetermined_streak — сколько запусков подряд без данных.
+  3. Миграция: если в истории сети нет rule_version = 3, подтверждённый
+     сценарий пересчитывается проигрыванием всех запусков истории по (г)
+     (записи ред. 2 и backfill не переписываются; прежнее значение — в
+     confirmed_before_v3). Записи до ред. 2 без цены → НЕ ОПРЕДЕЛЕНО.
+  4. Кандидат предыдущего запуска для гистерезиса берётся по (г): у записей
+     ред. 3 — поле candidate, у старых — пересчёт из stable/tvl/цены.
+  Самопроверка: buoy_1_selftest.py (без сети).
 """
 
 import json
@@ -78,6 +102,8 @@ OUTPUT_PATH = os.path.join(os.getcwd(), "buoy_1_output.json")
 HISTORY_PATH = os.path.join(os.getcwd(), "buoy_1_history.json")
 
 NO_DATA = "ДАННЫЕ НЕ ПОЛУЧЕНЫ"
+RULE_VERSION = 3
+UNDET = "UNDETERMINED"   # код состояния НЕ ОПРЕДЕЛЕНО (ред. 3)
 
 # Известные ID стейблкоинов на DeFiLlama (для чтения breakdown по сети)
 STABLE_SYMBOLS_OF_INTEREST = ["USDT", "USDC"]
@@ -120,6 +146,7 @@ def get_stablecoin_mcap_change(chain, lookback_days=LOOKBACK_DAYS):
 
 
 def get_tvl_change(chain, lookback_days=LOOKBACK_DAYS):
+    get_tvl_change.last_dates = (None, None)  # ред. 3: не тянуть даты прошлой сети
     data = safe_get(CHAIN_TVL_URL.format(chain=chain))
     if not data or not isinstance(data, list) or len(data) < lookback_days + 1:
         return None, None, None
@@ -207,6 +234,72 @@ def classify_scenario(stable_pct, tvl_pct, z_threshold=Z_THRESHOLD, tvl_flat=TVL
     return "NEUTRAL — нет чёткого сигнала по текущим порогам"
 
 
+def rule_g_candidate(stable_pct, tvl_pct, px_pct):
+    """ред. 3. Возвращает (candidate, scenario_raw, scenario_adj, tvl_adj).
+
+    candidate — метка сценария, засчитанного по правилу (г), либо
+    'UNDETERMINED — НЕ ОПРЕДЕЛЕНО…' при любом пропуске данных."""
+    raw = classify_scenario(stable_pct, tvl_pct)
+    tvl_adj = price_adjust(tvl_pct, px_pct)
+    adj = classify_scenario(stable_pct, tvl_adj)
+    missing = [name for name, v in (("стейблкоины", stable_pct), ("TVL", tvl_pct),
+                                     ("цена нативного токена", px_pct)) if v is None]
+    if missing:
+        return (f"{UNDET} — НЕ ОПРЕДЕЛЕНО: не получены данные ({', '.join(missing)})",
+                raw, adj, tvl_adj)
+    c_raw, c_adj = scenario_code(raw), scenario_code(adj)
+    if c_raw == c_adj:
+        return raw, raw, adj, tvl_adj
+    return (f"NEUTRAL — зависит от доли токена в TVL (без поправки {c_raw}, "
+            f"с полной поправкой {c_adj})", raw, adj, tvl_adj)
+
+
+def run_candidate_code(run_rec):
+    """Кандидат записи истории по правилу (г): у записей ред. 3 — как записан,
+    у старых (ред. 2, backfill) — пересчёт из stable/tvl/цены."""
+    if run_rec.get("rule_version") == RULE_VERSION:
+        return run_rec.get("candidate")
+    cand, _, _, _ = rule_g_candidate(run_rec.get("stable_pct"), run_rec.get("tvl_pct"),
+                                     run_rec.get("native_px_pct"))
+    return scenario_code(cand)
+
+
+def apply_hysteresis(prev_confirmed, prev_candidate, candidate):
+    """Подтверждённый сценарий после запуска (гистерезис 2 запуска, ред. 2 +
+    НЕ ОПРЕДЕЛЕНО ред. 3). prev_* — метки или коды; None — нет."""
+    code = scenario_code(candidate)
+    if code == UNDET:
+        return prev_confirmed                       # перенос без изменений
+    if prev_confirmed is None:
+        return candidate                            # первый засчитанный кандидат (как ред. 2)
+    if code == scenario_code(prev_confirmed):
+        return candidate
+    if prev_candidate is not None and scenario_code(prev_candidate) == code:
+        return candidate                            # повторился 2 запуска подряд
+    return prev_confirmed                           # одиночный переход не засчитан
+
+
+def undetermined_streak(codes):
+    """Сколько последних кандидатов подряд = UNDETERMINED."""
+    n = 0
+    for c in reversed(codes):
+        if c != UNDET:
+            break
+        n += 1
+    return n
+
+
+def replay_v3(runs):
+    """Проигрывает записи истории по ред. 3 → (confirmed_code, codes)."""
+    confirmed, prev_cand, codes = None, None, []
+    for r in runs:
+        c = run_candidate_code(r)
+        confirmed = apply_hysteresis(confirmed, prev_cand, c)
+        prev_cand = c
+        codes.append(c)
+    return (scenario_code(confirmed) if confirmed is not None else None), codes
+
+
 def load_history():
     if os.path.exists(HISTORY_PATH):
         try:
@@ -245,34 +338,44 @@ def run():
                 if abs(delta) >= DOMINANCE_SHIFT_THRESHOLD:
                     print(f"[SIGNAL] {chain}: доля {sym} сдвинулась на {delta} п.п. с прошлого запуска")
 
-        scenario_raw = classify_scenario(stable_pct, tvl_pct)
-
-        # --- ред. 2: поправка TVL на цену нативного токена
+        # --- ред. 2: цена нативного токена за то же окно, что и TVL
         d_old, d_new = get_tvl_change.last_dates
         coin = NATIVE_TOKEN.get(chain)
         px_old, px_new = get_price_at(coin, d_old), get_price_at(coin, d_new)
         px_pct = pct_change(px_old, px_new)
-        tvl_adj = price_adjust(tvl_pct, px_pct)
-        if tvl_adj is not None:
-            candidate = classify_scenario(stable_pct, tvl_adj)
-            basis = "по TVL с поправкой на цену"
-        else:
-            candidate = scenario_raw
-            basis = "ЦЕНА НЕ ПОЛУЧЕНА — по исходному TVL, без поправки"
 
-        # --- ред. 2: гистерезис
-        runs = history.get(chain, {}).get("runs", [])
-        prev_confirmed = history.get(chain, {}).get("confirmed_scenario")
-        prev_candidate = runs[-1].get("candidate") if runs else None
-        if prev_confirmed is None:
-            confirmed = candidate                       # первый запуск ред. 2
-        elif scenario_code(candidate) == scenario_code(prev_confirmed):
-            confirmed = candidate
-        elif prev_candidate is not None and scenario_code(prev_candidate) == scenario_code(candidate):
-            confirmed = candidate                       # повторился HYSTERESIS_RUNS=2 раза подряд
+        # --- ред. 3: правило (г) + НЕ ОПРЕДЕЛЕНО
+        candidate, scenario_raw, scenario_adj, tvl_adj = rule_g_candidate(stable_pct, tvl_pct, px_pct)
+        cand_code = scenario_code(candidate)
+        if cand_code == UNDET:
+            basis = "НЕ ОПРЕДЕЛЕНО — данные не получены, кандидата нет"
         else:
-            confirmed = prev_confirmed                  # одиночный переход не засчитан
-        scenario = confirmed
+            basis = "правило (г): сырой TVL и TVL с полной поправкой на цену"
+
+        # --- гистерезис (ред. 2) с миграцией на ред. 3
+        state = history.get(chain, {})
+        runs = state.get("runs", [])
+        migration = None
+        if state.get("rule_version") == RULE_VERSION:
+            prev_confirmed = state.get("confirmed_scenario")
+        else:
+            prev_confirmed, _ = replay_v3(runs)
+            migration = {"migrated_to_v3_utc": timestamp,
+                         "confirmed_before_v3": state.get("confirmed_scenario")}
+        prev_candidate = run_candidate_code(runs[-1]) if runs else None
+        confirmed = apply_hysteresis(prev_confirmed, prev_candidate, candidate)
+        prev_codes = [run_candidate_code(r) for r in runs[-HISTORY_MAX_RUNS:]]
+        streak = undetermined_streak(prev_codes + [cand_code])
+
+        if confirmed is None:
+            scenario = f"{UNDET} — НЕ ОПРЕДЕЛЕНО: подтверждённого сценария ещё нет"
+            status = "НЕ ОПРЕДЕЛЕНО"
+        elif cand_code == UNDET:
+            scenario = confirmed
+            status = f"ПЕРЕНЕСЁН — данные не получены {streak} запуск(а) подряд"
+        else:
+            scenario = confirmed
+            status = "ПОДТВЕРЖДЁН" if scenario_code(confirmed) == cand_code else "ПРЕЖНИЙ — кандидат не повторился"
 
         result["chains"][chain] = {
             "stablecoin_mcap": {
@@ -295,10 +398,16 @@ def run():
             },
             "tvl_pct_price_adj": tvl_adj if tvl_adj is not None else NO_DATA,
             "scenario": scenario,
+            "scenario_status": status,
             "scenario_candidate": candidate,
             "scenario_raw": scenario_raw,
+            "scenario_adj": scenario_adj,
             "scenario_basis": f"{basis}; гистерезис {HYSTERESIS_RUNS} запуска",
+            "undetermined_streak": streak,
+            "rule_version": RULE_VERSION,
         }
+        if migration:
+            result["chains"][chain]["migration_v3"] = migration
 
         runs = runs + [{
             "run_utc": timestamp,
@@ -307,15 +416,25 @@ def run():
             "native_px_pct": px_pct,
             "tvl_pct_price_adj": tvl_adj,
             "scenario_raw": scenario_code(scenario_raw),
-            "candidate": scenario_code(candidate),
-            "confirmed": scenario_code(confirmed),
+            "scenario_adj": scenario_code(scenario_adj),
+            "candidate": cand_code,
+            "confirmed": scenario_code(confirmed) if confirmed is not None else None,
+            "rule_version": RULE_VERSION,
         }]
-        history[chain] = {
+        new_state = {
             "dominance": dominance,
             "last_run_utc": timestamp,
             "confirmed_scenario": confirmed,
+            "rule_version": RULE_VERSION,
+            "undetermined_streak": streak,
             "runs": runs[-HISTORY_MAX_RUNS:],
         }
+        for k in ("migrated_to_v3_utc", "confirmed_before_v3"):
+            if migration:
+                new_state[k] = migration[k]
+            elif k in state:
+                new_state[k] = state[k]
+        history[chain] = new_state
 
     result["not_automated"] = {
         "layer_1_smart_money_per_wallet": "Arkham/Nansen/DeBank — платный доступ или без API, ручной чек-лист",
