@@ -1,5 +1,5 @@
 """
-Утренний брифинг JARVIS — MEXC public API + Telegram delivery.
+Брифинг JARVIS — MEXC public API + Telegram delivery.
 Запускается по расписанию через GitHub Actions (см. .github/workflows/morning-briefing.yml).
 
 Требует два секрета в переменных окружения (задаются как GitHub Secrets):
@@ -7,6 +7,13 @@
   TELEGRAM_CHAT_ID   — твой личный chat_id (см. инструкцию в README)
 
 Правь список SYMBOLS и уровни POSITIONS под актуальные открытые позиции.
+
+[ПРАВКА 06.12.2026] Золото добавлено отдельным блоком, не через SYMBOLS:
+SYMBOLS ходит в MEXC, а инструмент исполнения золота — PAXG/USDT спот BingX
+(сделки G1 24.11, G2 02.12). Канон цены золота — TradingView XAUUSD (SAXO)
+[RATIFIED 09.11.2026, §2.8 строка Ш2]; он снимается кадром и в API недоступен,
+поэтому строка PAXG печатается с явной пометкой «не канон». HYPE убран из
+DERIVATIVES_SYMBOLS (решение Viktor 06.12).
 """
 
 import json
@@ -17,6 +24,16 @@ import requests
 import derivatives_block_v1 as deriv
 
 MEXC_BASE = "https://api.mexc.com/api/v3"
+
+# --- Золото ---------------------------------------------------------------
+# Канон цены золота — TV XAUUSD (SAXO) [RATIFIED 09.11.2026, §2.8 Ш2]:
+# снимается кадром, в API отсутствует. Ниже — PAXG/USDT спот BingX, это
+# ИНСТРУМЕНТ ИСПОЛНЕНИЯ, не канон. Расхождение PAXG с каноном пишется
+# в карточку сделки; замер спреда в будни не сделан (ПРИЛОЖЕНИЕ A40 (б)).
+BINGX_SPOT_BASE = "https://open-api.bingx.com/openApi/spot/v1"
+GOLD_SPOT_SYMBOL = "PAXG-USDT"   # BingX использует дефис в тикере, не PAXGUSDT
+# ---------------------------------------------------------------------------
+
 # §7.5 вторичный триггер DXY: расчётный DXY ЕЦБ [RATIFIED 18.10.2026], файл пишет dxy-ecb-collector.yml
 DXY_FILE = "dxy_ecb_output.json"
 DXY_STALE_DAYS = 5   # пн видит фиксинг пт (3 дня); праздники TARGET дают до 5
@@ -60,7 +77,7 @@ def format_position_line(symbol: str, price: float) -> str:
         f"  От entry: {pnl_pct:+.2f}% | До стопа: {to_stop_pct:.2f}% | R: {r_multiple:+.2f}"
     )
 
-DERIVATIVES_SYMBOLS = ["BTC", "ETH", "HYPE"]  # расширь при желании (ONDO, LINK, SOL...)
+DERIVATIVES_SYMBOLS = ["BTC", "ETH"]  # HYPE убран 06.12.2026 (решение Viktor)
 
 SCENARIO_ICONS = {
     "A_HEALTHY_TREND": "🔵",
@@ -117,6 +134,69 @@ def format_derivatives_section(symbols=None) -> str:
 
     return "\n".join(lines)
 
+
+def fetch_bingx_spot_24hr(symbol: str) -> dict:
+    """Публичный спот-тикер BingX, ключ не требуется.
+
+    Разбор защитный: схема ответа с раннера не проверялась (контейнер Judge
+    режет open-api.bingx.com), поэтому допускаются обе формы — data как
+    список и как объект. Если имена полей у BingX окажутся иными, исключение
+    уйдёт в строку брифинга текстом KeyError с именем поля — это и будет
+    диагностика для правки, а не тихое н/д.
+    """
+    resp = requests.get(f"{BINGX_SPOT_BASE}/ticker/24hr", params={"symbol": symbol}, timeout=10)
+    resp.raise_for_status()
+    payload = resp.json()
+
+    code = payload.get("code")
+    if code not in (0, "0", None):
+        raise ValueError(f"BingX code={code} msg={payload.get('msg')}")
+
+    data = payload.get("data", payload)
+    if isinstance(data, list):
+        if not data:
+            raise ValueError("BingX вернул пустой data")
+        data = data[0]
+    if not isinstance(data, dict):
+        raise ValueError(f"BingX: неожиданный тип data — {type(data).__name__}")
+    return data
+
+
+def format_gold_line() -> str:
+    """Золото: PAXG/USDT спот BingX — инструмент исполнения, НЕ канон.
+
+    Канон цены золота — TV XAUUSD (SAXO) [RATIFIED 09.11.2026], снимается
+    кадром вручную и в API недоступен ни в каком виде. Поэтому блок печатает
+    цену токена с жёсткой пометкой о статусе источника — иначе строка
+    прочитается как канон (ровно тот дефект, из-за которого 09.11 разошлись
+    две записи о каноне, JE-71).
+
+    Процент за 24ч считается из openPrice/lastPrice, а НЕ берётся из поля
+    priceChangePercent: формат этого поля у BingX не подтверждён (у MEXC
+    это доля и требует ×100, у BingX может быть строка со знаком %).
+    """
+    try:
+        d = fetch_bingx_spot_24hr(GOLD_SPOT_SYMBOL)
+        last = float(d["lastPrice"])
+        high = float(d["highPrice"])
+        low = float(d["lowPrice"])
+        opn = float(d["openPrice"])
+    except Exception as e:
+        return (
+            f"🥇 *PAXG/USDT* (BingX спот): "
+            f"[ДАННЫЕ НЕ ПОЛУЧЕНЫ — {type(e).__name__}: {e}]\n"
+        )
+
+    chg_s = f"{(last - opn) / opn * 100:+.2f}%" if opn else "н/д"
+    return (
+        f"🥇 *PAXG/USDT* (BingX спот)\n"
+        f"  Цена: {last:,.2f} | 24ч: {chg_s}\n"
+        f"  24ч диапазон: {low:,.2f} — {high:,.2f}\n"
+        f"  _Инструмент исполнения, НЕ канон. Канон золота — TV XAUUSD (SAXO), кадр._\n"
+        f"  _Спред PAXG к XAUUSD не замерен (ПРИЛОЖЕНИЕ A40 б)._\n"
+    )
+
+
 def format_dxy_line() -> str:
     try:
         with open(DXY_FILE, encoding="utf-8") as f:
@@ -159,6 +239,7 @@ def build_message() -> str:
         if pos_line:
             lines.append(pos_line)
         lines.append("")
+    lines.append(format_gold_line())
     lines.append(format_dxy_line())
     lines.append(format_derivatives_section())
 
