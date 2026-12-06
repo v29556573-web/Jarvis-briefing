@@ -1,0 +1,29 @@
+name: Test Buoy 1 (selftest)
+
+# Самопроверка Буя №1 ред. 3 (правило (г) + НЕ ОПРЕДЕЛЕНО), без сети.
+# Только чтение: боевые buoy_1_history.json / buoy_1_output.json
+# не изменяются (самотест работает во временной папке), git push нет.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - 'buoy_1_stablecoin_radar.py'
+      - 'buoy_1_selftest.py'
+      - '.github/workflows/test-buoy-1.yml'
+
+jobs:
+  selftest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python3 buoy_1_selftest.py buoy_1_history.json
+      - name: Verify no production file was modified
+        run: git diff --exit-code -- buoy_1_history.json buoy_1_output.json
