@@ -1623,5 +1623,22 @@
       2.231351,
       1.608964
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "snapshot_utc": "2026-12-07T07:16:17Z",
+    "skew_pct": 11.1,
+    "z_detrended": -1.6524497811160683,
+    "z_classical": -0.15535667945406012,
+    "verdict": "SIGNAL_CALL_PREMIUM",
+    "agreement": "AGREE",
+    "escalate": false,
+    "note": "R3′ п.3: вердикт по старшей ноге (detrend, |z|=1.65); CRITICAL не выдан — вторая нога не в полосе C.",
+    "rule": "R3prime-2026-08-28",
+    "formula_version": "v2-corrected-2026-09-12",
+    "thresholds": [
+      2.231351,
+      1.608964
+    ]
   }
 ]
