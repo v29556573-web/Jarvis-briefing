@@ -19,6 +19,12 @@ precursor to violent move".
 
 HARD RULE: при сбое запроса — "ДАННЫЕ НЕ ПОЛУЧЕНЫ", никогда не выдумывается.
 
+[ПАТЧ 07.12.2026 — Mark50-Judge, решение Viktor 07.12.2026]
+  Поле "critical_breach" по коду означает «гейт открыт, кросс-чек запущен»
+  (resolve_gate), а не «z за критическим порогом»; утренняя сводка 07.12
+  прочитала имя буквально. Добавлено поле "crosscheck_triggered" с тем же
+  значением; "critical_breach" НЕ переименован (архив и прежние записи).
+
 =====================================================================
 [ПАТЧ 13.09.2026 — Mark50-Judge]
 =====================================================================
@@ -637,6 +643,10 @@ def run(force_check=False):
         "formula_version": "v2-corrected-2026-09-13",
         "rule_version": RULE_VERSION,
         "critical_breach": breach,
+        # [ПАТЧ 07.12.2026, решение Viktor] то же значение под понятным именем:
+        # True = гейт открыт, кросс-чек ЗАПУЩЕН (escalate ∨ CRITICAL_* ∨ SIGNAL_*),
+        # НЕ «пробой». critical_breach оставлен — его читает архив и старые записи.
+        "crosscheck_triggered": breach,
         "gate": gate,
         "baseline": {
             "window": zdata["baseline_window"],
