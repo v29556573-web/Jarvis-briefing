@@ -42,6 +42,14 @@ jobs:
         continue-on-error: true
         run: python skew_crosscheck.py
 
+      # [ПРАВКА 07.12.2026, решение Viktor] PR-18: ежедневная фиксация
+      # событий «сторона коллов» (мера против JE-103). Не влияет на сбор:
+      # continue-on-error; падение видно в последнем шаге.
+      - name: PR-18 event check
+        id: pr18
+        continue-on-error: true
+        run: python pr18_event_check.py
+
       # [ПРАВКА 13.09.2026] if: always() — коммитим точку даже если
       # кросс-чек упал. git add терпит отсутствующие файлы.
       - name: Commit skew history
@@ -52,7 +60,8 @@ jobs:
           git add -A -- skew_history.json skew_crosscheck_output.json \
                         skew_intraday.json skew_block_output.json \
                         skew_verdict_history.json \
-                        crosscheck_funding_history.json
+                        crosscheck_funding_history.json \
+                        pr18_journal_output.json
           git diff --staged --quiet || git commit -m "Daily skew history point"
           git pull --rebase origin main
           git push
@@ -64,4 +73,11 @@ jobs:
         run: |
           echo "::error::skew_crosscheck.py упал. Точка skew сохранена,"
           echo "::error::кросс-чек НЕ выполнен — §10.3 третья нога отсутствует."
+          exit 1
+
+      - name: Fail if PR-18 event check failed
+        if: steps.pr18.outcome == 'failure'
+        run: |
+          echo "::error::pr18_event_check.py упал. Точка skew сохранена,"
+          echo "::error::журнал событий PR-18 за сегодня НЕ сверен."
           exit 1
