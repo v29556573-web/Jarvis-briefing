@@ -1,36 +1,36 @@
 {
-  "timestamp_utc": "2026-12-08T06:50:51.158990+00:00",
+  "timestamp_utc": "2026-12-09T06:50:40.586346+00:00",
   "lookback_days": 7,
   "chains": {
     "Base": {
       "stablecoin_mcap": {
-        "old_usd": 4752214543.0,
-        "new_usd": 4809439409.41,
-        "pct_change": 1.2
+        "old_usd": 4678368545.0,
+        "new_usd": 4787368187.41,
+        "pct_change": 2.33
       },
       "tvl": {
-        "old_usd": 4627038039,
-        "new_usd": 3652931401,
-        "pct_change": -21.05
+        "old_usd": 4631459469,
+        "new_usd": 3686651324,
+        "pct_change": -20.4
       },
       "dominance": {
         "shares_pct": {
           "USDT": 0.0,
-          "USDC": 85.84
+          "USDC": 85.18
         },
-        "grand_total_usd": 4798139988.86
+        "grand_total_usd": 4809114532.47
       },
       "dominance_shift_vs_prev_run_pp": {
         "USDT": 0.0,
-        "USDC": 0.16
+        "USDC": -0.66
       },
       "native_token_price": {
         "coin": "coingecko:ethereum",
-        "old_usd": 1663.6669361372897,
-        "new_usd": 1443.4700489606723,
-        "pct_change": -13.24
+        "old_usd": 1661.8703326442437,
+        "new_usd": 1428.579866180493,
+        "pct_change": -14.04
       },
-      "tvl_pct_price_adj": -9.0,
+      "tvl_pct_price_adj": -7.4,
       "scenario": "NEUTRAL — нет чёткого сигнала по текущим порогам",
       "scenario_status": "ПОДТВЕРЖДЁН",
       "scenario_candidate": "NEUTRAL — нет чёткого сигнала по текущим порогам",
@@ -42,38 +42,38 @@
     },
     "Solana": {
       "stablecoin_mcap": {
-        "old_usd": 12753185014.0,
-        "new_usd": 13310520925.63,
-        "pct_change": 4.37
+        "old_usd": 12766504017.0,
+        "new_usd": 13408190757.36,
+        "pct_change": 5.03
       },
       "tvl": {
-        "old_usd": 4687110847,
-        "new_usd": 4128869211,
-        "pct_change": -11.91
+        "old_usd": 4702319911,
+        "new_usd": 4127227895,
+        "pct_change": -12.23
       },
       "dominance": {
         "shares_pct": {
-          "USDT": 13.88,
-          "USDC": 51.04
+          "USDT": 15.47,
+          "USDC": 50.02
         },
-        "grand_total_usd": 13281328453.15
+        "grand_total_usd": 13463865895.0
       },
       "dominance_shift_vs_prev_run_pp": {
-        "USDT": -0.89,
-        "USDC": 0.98
+        "USDT": 1.59,
+        "USDC": -1.02
       },
       "native_token_price": {
         "coin": "coingecko:solana",
-        "old_usd": 72.47616947817869,
-        "new_usd": 59.16416843589594,
-        "pct_change": -18.37
+        "old_usd": 72.41233049724302,
+        "new_usd": 59.685730698323255,
+        "pct_change": -17.58
       },
-      "tvl_pct_price_adj": 7.91,
-      "scenario": "NEUTRAL — нет чёткого сигнала по текущим порогам",
+      "tvl_pct_price_adj": 6.49,
+      "scenario": "NEUTRAL — зависит от доли токена в TVL (без поправки NEUTRAL, с полной поправкой C)",
       "scenario_status": "ПОДТВЕРЖДЁН",
-      "scenario_candidate": "NEUTRAL — нет чёткого сигнала по текущим порогам",
+      "scenario_candidate": "NEUTRAL — зависит от доли токена в TVL (без поправки NEUTRAL, с полной поправкой C)",
       "scenario_raw": "NEUTRAL — нет чёткого сигнала по текущим порогам",
-      "scenario_adj": "NEUTRAL — нет чёткого сигнала по текущим порогам",
+      "scenario_adj": "C — разгар хайпа, капитал сразу идёт в работу, осторожный вход",
       "scenario_basis": "правило (г): сырой TVL и TVL с полной поправкой на цену; гистерезис 2 запуска",
       "undetermined_streak": 0,
       "rule_version": 3
