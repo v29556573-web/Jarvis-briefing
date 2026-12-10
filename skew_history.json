@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-09-11",
-    "skew": 1.5300000000000011,
-    "value_type": "eod_close",
-    "source_timestamp": "2026-09-11T07:15:39Z"
-  },
-  {
     "date": "2026-09-12",
     "skew": 1.1099999999999994,
     "value_type": "eod_close",
@@ -540,5 +534,11 @@
     "skew": 16.22,
     "value_type": "eod_close",
     "source_timestamp": "2026-12-09T07:16:20Z"
+  },
+  {
+    "date": "2026-12-10",
+    "skew": 15.090000000000003,
+    "value_type": "eod_close",
+    "source_timestamp": "2026-12-10T07:16:12Z"
   }
 ]
