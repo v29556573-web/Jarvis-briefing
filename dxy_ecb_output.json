@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-13T14:03:03Z",
+  "generated_utc": "2026-12-15T12:46:17Z",
   "source": "ECB EXR reference rates",
   "status": "RATIFIED 18.10.2026 — DXY source for §7.5",
-  "date": "2026-12-11",
-  "dxy_ecb": 105.188,
-  "d5_pct": -0.015,
+  "date": "2026-12-14",
+  "dxy_ecb": 105.807,
+  "d5_pct": 1.078,
   "threshold_pct": 1.5,
   "trigger": false
 }
