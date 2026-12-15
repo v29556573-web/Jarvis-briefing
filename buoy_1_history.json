@@ -3,11 +3,11 @@
     "dominance": {
       "shares_pct": {
         "USDT": 0.0,
-        "USDC": 83.77
+        "USDC": 83.04
       },
-      "grand_total_usd": 4888115328.96
+      "grand_total_usd": 4899933795.34
     },
-    "last_run_utc": "2026-12-14T06:50:36.456748+00:00",
+    "last_run_utc": "2026-12-15T06:50:39.444429+00:00",
     "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "rule_version": 3,
     "undetermined_streak": 0,
@@ -1409,6 +1409,18 @@
         "candidate": "NEUTRAL",
         "confirmed": "NEUTRAL",
         "rule_version": 3
+      },
+      {
+        "run_utc": "2026-12-15T06:50:39.444429+00:00",
+        "stable_pct": 1.51,
+        "tvl_pct": -0.14,
+        "native_px_pct": -4.15,
+        "tvl_pct_price_adj": 4.18,
+        "scenario_raw": "NEUTRAL",
+        "scenario_adj": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL",
+        "rule_version": 3
       }
     ],
     "migrated_to_v3_utc": "2026-12-06T18:45:49.338171+00:00",
@@ -1417,13 +1429,13 @@
   "Solana": {
     "dominance": {
       "shares_pct": {
-        "USDT": 16.1,
-        "USDC": 48.24
+        "USDT": 16.31,
+        "USDC": 47.5
       },
-      "grand_total_usd": 13279633970.0
+      "grand_total_usd": 13111045699.74
     },
-    "last_run_utc": "2026-12-14T06:50:36.456748+00:00",
-    "confirmed_scenario": "A \u2014 \u043f\u0440\u0438\u0442\u043e\u043a \u0441\u0442\u0435\u0439\u0431\u043b\u043e\u0432, \u0434\u0435\u043d\u044c\u0433\u0438 \u0435\u0449\u0451 \u043d\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u044b (\u0441\u0438\u043b\u044c\u043d\u044b\u0439 \u0441\u0438\u0433\u043d\u0430\u043b \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u044f)",
+    "last_run_utc": "2026-12-15T06:50:39.444429+00:00",
+    "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "rule_version": 3,
     "undetermined_streak": 0,
     "runs": [
@@ -2823,6 +2835,18 @@
         "scenario_adj": "A",
         "candidate": "NEUTRAL",
         "confirmed": "A",
+        "rule_version": 3
+      },
+      {
+        "run_utc": "2026-12-15T06:50:39.444429+00:00",
+        "stable_pct": -1.65,
+        "tvl_pct": -5.52,
+        "native_px_pct": -5.6,
+        "tvl_pct_price_adj": 0.08,
+        "scenario_raw": "NEUTRAL",
+        "scenario_adj": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL",
         "rule_version": 3
       }
     ],
