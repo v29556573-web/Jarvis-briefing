@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-10",
-    "timestamp_utc": "2026-12-10T07:16:12Z",
-    "skew": 15.090000000000003,
-    "value_type": "intraday"
-  },
-  {
     "date": "2026-12-11",
     "timestamp_utc": "2026-12-11T07:16:00Z",
     "skew": 17.490000000000002,
@@ -45,6 +39,12 @@
     "date": "2026-12-17",
     "timestamp_utc": "2026-12-17T07:16:17Z",
     "skew": 16.35,
+    "value_type": "intraday"
+  },
+  {
+    "date": "2026-12-18",
+    "timestamp_utc": "2026-12-18T07:15:47Z",
+    "skew": 14.299999999999997,
     "value_type": "intraday"
   }
 ]
