@@ -1063,5 +1063,25 @@
    -0.0006
   ],
   "rule_version": "crosscheck-v1.4-2026-11-01"
+ },
+ {
+  "recorded_utc": "2026-12-26T07:16:19.419740+00:00",
+  "settle_time_utc_ms": [
+   1798243200000,
+   1798214400000,
+   1798185600000
+  ],
+  "source": "MEXC contract API — 3 последних расчётов (settled), резерв C2",
+  "settled_pct_newest_first": [
+   0.0021,
+   0.01,
+   0.01
+  ],
+  "d_pct": [
+   -0.0079,
+   0.0,
+   0.0
+  ],
+  "rule_version": "crosscheck-v1.4-2026-11-01"
  }
 ]
