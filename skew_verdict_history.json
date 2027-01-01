@@ -2031,5 +2031,22 @@
       2.231351,
       1.608964
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "snapshot_utc": "2027-01-01T07:16:20Z",
+    "skew_pct": 7.26,
+    "z_detrended": 1.1729511174901375,
+    "z_classical": -0.8460801483419966,
+    "verdict": "NORMAL",
+    "agreement": "AGREE",
+    "escalate": false,
+    "note": "R3′ п.3: обе ноги в полосе N.",
+    "rule": "R3prime-2026-08-28",
+    "formula_version": "v2-corrected-2026-09-12",
+    "thresholds": [
+      2.231351,
+      1.608964
+    ]
   }
 ]
