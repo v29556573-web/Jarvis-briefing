@@ -3,11 +3,11 @@
     "dominance": {
       "shares_pct": {
         "USDT": 0.0,
-        "USDC": 83.24
+        "USDC": 83.44
       },
-      "grand_total_usd": 5170979635.53
+      "grand_total_usd": 5127432125.43
     },
-    "last_run_utc": "2027-01-01T06:50:47.584527+00:00",
+    "last_run_utc": "2027-01-02T06:50:43.566897+00:00",
     "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "rule_version": 3,
     "undetermined_streak": 0,
@@ -1625,6 +1625,18 @@
         "candidate": "NEUTRAL",
         "confirmed": "NEUTRAL",
         "rule_version": 3
+      },
+      {
+        "run_utc": "2027-01-02T06:50:43.566897+00:00",
+        "stable_pct": 1.08,
+        "tvl_pct": -4.23,
+        "native_px_pct": -2.43,
+        "tvl_pct_price_adj": -1.84,
+        "scenario_raw": "NEUTRAL",
+        "scenario_adj": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL",
+        "rule_version": 3
       }
     ],
     "migrated_to_v3_utc": "2026-12-06T18:45:49.338171+00:00",
@@ -1633,12 +1645,12 @@
   "Solana": {
     "dominance": {
       "shares_pct": {
-        "USDT": 14.58,
-        "USDC": 47.32
+        "USDT": 14.6,
+        "USDC": 47.21
       },
-      "grand_total_usd": 12636117958.07
+      "grand_total_usd": 12625184437.6
     },
-    "last_run_utc": "2027-01-01T06:50:47.584527+00:00",
+    "last_run_utc": "2027-01-02T06:50:43.566897+00:00",
     "confirmed_scenario": "NEUTRAL \u2014 \u043d\u0435\u0442 \u0447\u0451\u0442\u043a\u043e\u0433\u043e \u0441\u0438\u0433\u043d\u0430\u043b\u0430 \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u043f\u043e\u0440\u043e\u0433\u0430\u043c",
     "rule_version": 3,
     "undetermined_streak": 0,
@@ -3251,6 +3263,18 @@
         "tvl_pct": -0.57,
         "native_px_pct": -2.38,
         "tvl_pct_price_adj": 1.85,
+        "scenario_raw": "NEUTRAL",
+        "scenario_adj": "NEUTRAL",
+        "candidate": "NEUTRAL",
+        "confirmed": "NEUTRAL",
+        "rule_version": 3
+      },
+      {
+        "run_utc": "2027-01-02T06:50:43.566897+00:00",
+        "stable_pct": -0.16,
+        "tvl_pct": -3.09,
+        "native_px_pct": -4.46,
+        "tvl_pct_price_adj": 1.43,
         "scenario_raw": "NEUTRAL",
         "scenario_adj": "NEUTRAL",
         "candidate": "NEUTRAL",
